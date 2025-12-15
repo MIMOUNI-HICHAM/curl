@@ -1,0 +1,19 @@
+import requests
+
+print("🧪 Testing if Render can access pefc.org...")
+print("=" * 50)
+
+try:
+    response = requests.get('https://pefc.org/find-certified', timeout=10)
+    print(f"✅ SUCCESS! Status Code: {response.status_code}")
+    print(f"✅ pefc.org is ACCESSIBLE on Render!")
+    print(f"✅ Page title contains: {response.text[:200]}")
+except Exception as e:
+    print(f"❌ FAILED: {e}")
+
+print("=" * 50)
+```
+
+**`requirements.txt`**:
+```
+requests==2.31.0
